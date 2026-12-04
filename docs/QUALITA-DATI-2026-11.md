@@ -21,5 +21,5 @@ Confronto tra PDF (tabelle statistiche di ogni stagione e cronaca partita per pa
 
 ## Non gestito (da decidere)
 - I cartellini dell'avversario non esistono nel modello: se servono vanno aggiunti (oggi non si possono registrare e c'è il rischio di attribuirli a un giocatore BNC).
-- Statistiche portieri: fino al 2025/2026 restano quelle salvate in `goalkeeperSeasonStats`; dal 2026/2027 il sito le calcola in lettura dalle distinte (`src/keeperStats.ts`).
+- Statistiche giocatori e portieri: fino al 2025/2026 restano quelle salvate su Firestore; dal 2026/2027 il sito le calcola in lettura da distinte ed eventi (`src/siteStats.ts`).
 - I cartellini non sono aggregati per giocatore nel sito: compaiono solo nel dettaglio partita.
