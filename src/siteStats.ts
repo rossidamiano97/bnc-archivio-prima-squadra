@@ -19,6 +19,12 @@ export interface KeeperRow {
   penaltySavesTotal: number; penaltySavesPerAppearance: number; status: string;
 }
 
+// Se per lo stesso id esistono piu' schede giocatore, vale quella con ruolo da portiere.
+export function playerRole(players: PlayerInput[], id: string): string {
+  const roles = players.filter((p) => p.id === id).map((p) => p.role || "");
+  return roles.find((r) => /port/i.test(r)) ?? roles[0] ?? "";
+}
+
 export const isKeeperApp = (app: { goalkeeper?: boolean }, role?: string) =>
   Boolean(app.goalkeeper) || /port/i.test(role || "");
 
@@ -26,6 +32,7 @@ const played = (app: AppInput) => app.appearanceStatus === "starter" || app.appe
 
 export function deriveSiteStats(players: PlayerInput[], matches: MatchInput[], apps: AppInput[], events: EventInput[]) {
   const byId = new Map(players.map((p) => [p.id, p]));
+  const roleOf = (id: string) => playerRole(players, id);
   const stats = new Map<string, StatRow>();
   const keepers = new Map<string, KeeperRow>();
 
@@ -51,7 +58,7 @@ export function deriveSiteStats(players: PlayerInput[], matches: MatchInput[], a
       if (e.assistPlayerId) statRow(match.seasonId, e.assistPlayerId, e.assistPlayerName).assists += 1;
     }
 
-    const inGoal = lineup.filter((a) => isKeeperApp(a, byId.get(a.playerId)?.role));
+    const inGoal = lineup.filter((a) => isKeeperApp(a, roleOf(a.playerId)));
     for (const app of inGoal) {
       const { id, displayName } = statRow(match.seasonId, app.playerId, app.playerName);
       const row = keepers.get(id) ?? {
