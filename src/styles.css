@@ -79,3 +79,7 @@
 
 /* stats-v16 */
 .stats-table th{vertical-align:middle}.stats-table td{font-variant-numeric:tabular-nums}.coach-table th,.coach-table td{font-variant-numeric:tabular-nums}
+
+/* valori testuali lunghi nei riquadri (es. percorso coppa) */
+.metric.long strong{font-size:1.35rem!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.filters{display:flex;gap:10px;margin:0 0 16px}
